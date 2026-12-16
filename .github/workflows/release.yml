@@ -1,0 +1,21 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "11.0.x"
+      - run: dotnet publish src/ImeHiraganaGuard/ImeHiraganaGuard.csproj -c Release -r win-x64 -o artifacts/win-x64
+      - uses: softprops/action-gh-release@v3
+        with:
+          files: artifacts/win-x64/ImeHiraganaGuard.exe

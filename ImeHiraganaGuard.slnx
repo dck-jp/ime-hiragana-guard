@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/ImeHiraganaGuard/ImeHiraganaGuard.csproj" />
+  <Project Path="src/ImeHiraganaGuard.Tests/ImeHiraganaGuard.Tests.csproj" />
+</Solution>
